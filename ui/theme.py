@@ -1,4 +1,48 @@
-from PyQt6.QtGui import QFont
+import os
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QFont, QIcon, QPixmap
+
+from core.resources import resource_path
+
+_APP_ICON_ICO = "assets/images/ai_search_logo.ico"
+_APP_ICON_PNG = "assets/images/ai_search_logo.png"
+
+
+def load_app_icon() -> QIcon:
+    """Load the application icon (.ico primary, .png fallback)."""
+    ico_path = resource_path(_APP_ICON_ICO)
+    if os.path.exists(ico_path):
+        icon = QIcon(ico_path)
+        if not icon.isNull():
+            return icon
+
+    png_path = resource_path(_APP_ICON_PNG)
+    if os.path.exists(png_path):
+        return QIcon(png_path)
+
+    return QIcon()
+
+
+def load_scaled_logo(size: int, dpr: float = 1.0) -> QPixmap:
+    """Load the PNG logo scaled smoothly to the requested logical square size."""
+    png_path = resource_path(_APP_ICON_PNG)
+    if not os.path.exists(png_path):
+        return QPixmap()
+
+    source = QPixmap(png_path)
+    if source.isNull():
+        return QPixmap()
+
+    scale = max(1.0, float(dpr))
+    target_px = max(1, int(round(size * scale)))
+    scaled = source.scaled(
+        target_px,
+        target_px,
+        Qt.AspectRatioMode.KeepAspectRatio,
+        Qt.TransformationMode.SmoothTransformation,
+    )
+    scaled.setDevicePixelRatio(scale)
+    return scaled
 
 
 LIGHT_PALETTE = {

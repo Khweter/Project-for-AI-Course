@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="navyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#162F54"/>
+      <stop offset="100%" stop-color="#071121"/>
+    </linearGradient>
+    <linearGradient id="goldFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6D98A"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9E7626"/>
+    </linearGradient>
+    <radialGradient id="goalGlow" cx="72%" cy="28%" r="40%">
+      <stop offset="0%" stop-color="#F5D372" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F5D372" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="52" y="52" width="920" height="920" rx="215" fill="url(#navyBg)" stroke="url(#goldFrame)" stroke-width="22"/>
+  <rect x="52" y="52" width="920" height="920" rx="215" fill="url(#goalGlow)"/>
+  <rect x="86" y="86" width="852" height="852" rx="184" fill="none" stroke="#D4AF37" stroke-opacity="0.25" stroke-width="2.5"/>
+  <rect x="200" y="200" width="184" height="184" rx="29" fill="#11243E" stroke="#48709E" stroke-opacity="0.5" stroke-width="3"/>
+  <rect x="420" y="200" width="184" height="184" rx="29" fill="#060D18" stroke="#2D4666" stroke-opacity="0.7" stroke-width="3"/>
+  <rect x="453" y="233" width="118" height="118" rx="17" fill="#0D192B" stroke="#3A567A" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="640" y="200" width="184" height="184" rx="29" fill="#172F4F" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="200" y="420" width="184" height="184" rx="29" fill="#060D18" stroke="#2D4666" stroke-opacity="0.7" stroke-width="3"/>
+  <rect x="233" y="453" width="118" height="118" rx="17" fill="#0D192B" stroke="#3A567A" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="420" y="420" width="184" height="184" rx="29" fill="#172F4F" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="640" y="420" width="184" height="184" rx="29" fill="#172F4F" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="200" y="640" width="184" height="184" rx="29" fill="#172F4F" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="420" y="640" width="184" height="184" rx="29" fill="#172F4F" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="640" y="640" width="184" height="184" rx="29" fill="#060D18" stroke="#2D4666" stroke-opacity="0.7" stroke-width="3"/>
+  <rect x="673" y="673" width="118" height="118" rx="17" fill="#0D192B" stroke="#3A567A" stroke-opacity="0.45" stroke-width="2"/>
+  <polyline points="292,732 512,732 512,512 732,512 732,292" fill="none" stroke="#DAB244" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>
+  <polyline points="292,732 512,732 512,512 732,512 732,292" fill="none" stroke="#FCE7A2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="732" r="22" fill="#0E1E34" stroke="#F3D37A" stroke-width="7"/>
+  <circle cx="512" cy="732" r="9" fill="#FCEBAF"/>
+  <circle cx="512" cy="512" r="22" fill="#0E1E34" stroke="#F3D37A" stroke-width="7"/>
+  <circle cx="512" cy="512" r="9" fill="#FCEBAF"/>
+  <circle cx="732" cy="512" r="22" fill="#0E1E34" stroke="#F3D37A" stroke-width="7"/>
+  <circle cx="732" cy="512" r="9" fill="#FCEBAF"/>
+  <circle cx="292" cy="732" r="56" fill="#0B192C" stroke="#38BDF8" stroke-width="11" filter="url(#softGlow)"/>
+  <circle cx="292" cy="732" r="35" fill="#38BDF8"/>
+  <circle cx="292" cy="732" r="18" fill="#F0F9FF"/>
+  <circle cx="732" cy="292" r="72" fill="#0F213A" stroke="#F3D37A" stroke-width="7" filter="url(#softGlow)"/>
+  <polygon points="732,237 747,276 789,278 756,304 767,344 732,321 697,344 708,304 675,278 717,276" fill="#EEC34E"/>
+  <polygon points="732,259 741,283 767,285 747,301 754,326 732,312 710,326 717,301 697,285 723,283" fill="#FFF5CD"/>
+</svg>

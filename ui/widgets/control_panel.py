@@ -3,12 +3,12 @@ from PyQt6.QtWidgets import (
     QFrame, QVBoxLayout, QHBoxLayout, QComboBox, QLabel,
     QPushButton, QFormLayout, QWidget, QCheckBox,
 )
-from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtCore import Qt, pyqtSignal
 
 import algorithms
 from presets.scenarios import preset_names
 from ui.playback import IconButton
-from ui.theme import Colors, current_theme, SPACING
+from ui.theme import Colors, current_theme, load_scaled_logo, SPACING
 from ui.widgets.spinbox import CleanSpinBox
 
 
@@ -61,28 +61,40 @@ class ControlPanel(QFrame):
         layout.setSpacing(12)
 
         brand = QWidget()
-        bl = QVBoxLayout(brand)
-        bl.setContentsMargins(2, 0, 2, 4)
-        bl.setSpacing(2)
+        brand.setStyleSheet("background: transparent;")
+        brand_row = QHBoxLayout(brand)
+        brand_row.setContentsMargins(2, 0, 2, 4)
+        brand_row.setSpacing(10)
 
-        top_row = QHBoxLayout()
-        top_row.setContentsMargins(0, 0, 0, 0)
+        self.logo_lbl = QLabel()
+        self.logo_lbl.setFixedSize(36, 36)
+        self.logo_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.logo_lbl.setStyleSheet("background: transparent;")
+        logo_pix = load_scaled_logo(36, self.devicePixelRatioF())
+        if not logo_pix.isNull():
+            self.logo_lbl.setPixmap(logo_pix)
+        brand_row.addWidget(self.logo_lbl)
+
+        title_col = QVBoxLayout()
+        title_col.setContentsMargins(0, 0, 0, 0)
+        title_col.setSpacing(1)
+
         self.title_lbl = QLabel("Project for AI")
         self.title_lbl.setStyleSheet(
-            f"font-size: 18px; font-weight: 700; color: {Colors.TEXT_BRIGHT};"
+            f"background: transparent; font-size: 17px; font-weight: 700; color: {Colors.TEXT_BRIGHT};"
         )
-        top_row.addWidget(self.title_lbl)
-        top_row.addStretch()
+        title_col.addWidget(self.title_lbl)
+
+        subtitle = QLabel("Classical AI Search & Pathfinding")
+        subtitle.setObjectName("dim")
+        subtitle.setStyleSheet("background: transparent;")
+        title_col.addWidget(subtitle)
+        brand_row.addLayout(title_col, stretch=1)
 
         self.theme_btn = IconButton("moon" if current_theme() == "light" else "sun", size=30)
         self.theme_btn.setToolTip("Toggle Light / Dark Mode")
         self.theme_btn.clicked.connect(self.theme_toggled)
-        top_row.addWidget(self.theme_btn)
-        bl.addLayout(top_row)
-
-        subtitle = QLabel("Classical AI Search & Pathfinding")
-        subtitle.setObjectName("dim")
-        bl.addWidget(subtitle)
+        brand_row.addWidget(self.theme_btn)
         layout.addWidget(brand)
 
         problem_card, pf = self._make_card("Problem")
@@ -279,7 +291,7 @@ class ControlPanel(QFrame):
 
     def refresh_theme(self):
         self.title_lbl.setStyleSheet(
-            f"font-size: 18px; font-weight: 700; color: {Colors.TEXT_BRIGHT};"
+            f"background: transparent; font-size: 17px; font-weight: 700; color: {Colors.TEXT_BRIGHT};"
         )
         self.theme_btn.set_icon_type("moon" if current_theme() == "light" else "sun")
 

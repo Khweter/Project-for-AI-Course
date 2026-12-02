@@ -1,4 +1,8 @@
-# Project for AI — Classical Search Algorithms Visualizer
+<p align="center">
+  <img src="assets/images/ai_search_logo.png" alt="Project for AI Logo" width="130">
+</p>
+
+<h1 align="center">Project for AI — Classical Search Algorithms Visualizer</h1>
 
 <p align="center">
   <a href="https://github.com/Khweter/Project-for-AI-Course/releases/latest">
@@ -217,26 +221,26 @@ Project-for-AI-Course/
 │       ├── compare_dialog.py   # Multi-algorithm benchmark & chart export
 │       └── spinbox.py          # Custom styled numeric input
 └── assets/
-    └── images/                 # Application screenshots for documentation
+    └── images/                 # Application logo, icons & screenshots for documentation
 ```
 
 ---
 
 ## Course & Team
 
-Developed for the ** Artificial Intelligence ** course — **Faculty of Engineering, New Ismailia National University (NINU)**, Artificial Intelligence Engineering Program (AIEP), supervised by **Dr. Ahmed Magdy**.
+Developed for the **Artificial Intelligence** course — **Faculty of Engineering, New Ismailia National University (NINU)**, Artificial Intelligence Engineering Program (AIEP), supervised by **Dr. Ahmed Magdy**.
 
 ### Team Members
-| # | Name |
-| :---: | :--- |
-| 1 | Youssef Khweter | 
-| 2 | Hana Wael Abdelrahman |
-| 3 | Mona Mohamed Kamal | 
-| 4 | Hala Mahmoud Fawzy |
-| 5 | Zeina Mahmoud Fawzy | 
-| 6 | Malak Mohamed Saeed |
-| 7 | Malak Adel Nabil | 
-| 8 | Yara Ayman Mohamed |
-| 9 | Yassin Mostafa Kamal |
-| 10| Mariam Abdelrahman Ismail |
 
+|  #  | Name                      |
+| :-: | :------------------------ |
+|  1  | Youssef Khweter           |
+|  2  | Hana Wael Abdelrahman     |
+|  3  | Mona Mohamed Kamal        |
+|  4  | Hala Mahmoud Fawzy        |
+|  5  | Zeina Mahmoud Fawzy       |
+|  6  | Malak Mohamed Saeed       |
+|  7  | Malak Adel Nabil          |
+|  8  | Yara Ayman Mohamed        |
+|  9  | Yassin Mostafa Kamal      |
+| 10  | Mariam Abdelrahman Ismail |

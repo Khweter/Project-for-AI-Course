@@ -19,6 +19,8 @@ if errorlevel 1 (
     --windowed ^
     --onefile ^
     --name "Project for AI" ^
+    --icon "assets\images\ai_search_logo.ico" ^
+    --add-data "assets;assets" ^
     --hidden-import matplotlib.backends.backend_qtagg ^
     --hidden-import PyQt6.sip ^
     main.py

@@ -5,7 +5,7 @@ from PyQt6.QtWidgets import (
     QStackedWidget, QFileDialog, QMessageBox,
 )
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
-from PyQt6.QtGui import QKeySequence, QShortcut
+from PyQt6.QtGui import QGuiApplication, QKeySequence, QShortcut
 
 import algorithms
 from core.problem import Problem
@@ -19,7 +19,7 @@ from problems.grid_problem import (
 from problems.graph_problem import GraphProblem
 from problems.puzzle_problem import PuzzleProblem
 from problems.io_loader import load_scenario, save_scenario
-from ui.theme import build_stylesheet, current_theme, set_theme
+from ui.theme import build_stylesheet, current_theme, load_app_icon, set_theme
 from ui.widgets.control_panel import ControlPanel
 from ui.widgets.metrics_panel import MetricsPanel
 from ui.widgets.compare_dialog import CompareDialog
@@ -70,7 +70,9 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Project for AI")
+        self.setWindowIcon(load_app_icon())
         self.setMinimumSize(1280, 740)
+        self._centered_once = False
         sheet = build_stylesheet()
         if QApplication.instance() is not None:
             QApplication.instance().setStyleSheet(sheet)
@@ -85,6 +87,25 @@ class MainWindow(QMainWindow):
         self._connect_signals()
         self._build_statusbar()
         self._load_active_preset()
+        self._center_on_screen()
+
+    def _center_on_screen(self):
+        screen = QGuiApplication.primaryScreen()
+        if screen is None:
+            return
+        geo = screen.availableGeometry()
+        w = max(self.width(), self.minimumWidth())
+        h = max(self.height(), self.minimumHeight())
+        self.move(
+            geo.x() + (geo.width() - w) // 2,
+            geo.y() + (geo.height() - h) // 2,
+        )
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if not self._centered_once:
+            self._centered_once = True
+            self._center_on_screen()
 
     def _build_ui(self):
         splitter = QSplitter(Qt.Orientation.Horizontal)
